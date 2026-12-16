@@ -17,7 +17,8 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - run: sudo apt-get update && sudo apt-get install -y libwayland-dev libxkbcommon-dev
-      - run: cargo fmt --all --check
+      # The vendored crates (ikernel, fwprep, hayate-*) keep their upstream formatting.
+      - run: cargo fmt -p idroid-panel -p idroid-firmware -p idroid-compositor -p idroid-render -p idroid-session -p idroid-app -p wayland-demo -p aea-key -p xtask --check
       - run: cargo clippy -p idroid-panel -p idroid-firmware -p idroid-compositor -p idroid-render -p idroid-session -p idroid-app -p wayland-demo -p aea-key -p xtask --all-targets -- -D warnings
       - run: cargo test -p idroid-panel -p idroid-firmware -p idroid-compositor -p idroid-render -p idroid-session -p idroid-app -p wayland-demo -p aea-key
 
